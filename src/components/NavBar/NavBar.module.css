@@ -1,0 +1,19 @@
+.navbar {
+    display: flex;
+    gap: 16px;
+
+    background-color: #464B71;
+
+    padding: 12px;
+}
+
+.link {
+    color: white;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: #dddddd;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
