@@ -1,8 +1,54 @@
+import { useEffect, useState } from "react";
+
+const getRequestWithNativeFetch = async (
+    url,
+    signal = null
+) => {
+    const response = await fetch(url, { signal });
+
+    if (!response.ok) {
+        throw new Error(`HTTP error: Status ${response.status}`);
+    }
+
+    return response.json();
+}
+
 function Shop() {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchDataForPosts = async () => {
+            try {
+                const postData = await getRequestWithNativeFetch(
+                    'https://fakestoreapi.com/products'
+                );
+
+                setData(postData);
+                setError(null);
+            } catch (err) {
+                setError(err.message);
+                setData(null);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchDataForPosts();
+    }, []);
+
     return (
-        <>
+        <main>
             <div>Shop</div>
-        </>
+            {loading && <div>Loading...</div>}
+            {error && <div>{error}</div>}
+            {data &&
+                data.map(item => (
+                    <div>{item.title}</div>
+                ))
+            }
+        </main>
     )
 }
 
