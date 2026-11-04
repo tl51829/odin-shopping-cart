@@ -1,0 +1,90 @@
+.cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    padding: min(75px, 7%);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 250px;
+    background-color: #FEFAF3;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+    padding: 16px;
+}
+
+.imageBox {
+    width: 100%;
+    height: 250px;
+
+    margin-bottom: 16px;
+}
+
+.imageBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.card h1, .card h2, .card p {
+    margin: 0;
+}
+
+.card h1 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 8px;
+}
+
+.starImg {
+    margin-right: auto;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-style: italic;
+}
+
+.addToCart {
+    display: flex;
+    white-space: nowrap;
+
+    margin-top: 8px;
+}
+
+.addToCart button {
+    font-style: italic;
+    border: 0;
+    color: white;
+    background-color: #464B71;
+}
+
+.addToCart button:hover {
+    background-color: #393c5b;
+}
+
+.addToCart input {
+    border-color: #464B71;
+    border-style: solid;
+}
+
+.addToCart input:hover {
+    border-color: #393c5b;
+}

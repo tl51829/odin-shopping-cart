@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import styles from './Shop.module.css';
+import star from '../../assets/star.svg';
 
 const getRequestWithNativeFetch = async (
     url,
@@ -39,13 +41,28 @@ function Shop() {
     }, []);
 
     return (
-        <main>
-            <div>Shop</div>
+        <main className={styles.cards}>
             {loading && <div>Loading...</div>}
             {error && <div>{error}</div>}
             {data &&
                 data.map(item => (
-                    <div>{item.title}</div>
+                    <div key={item.id} className={styles.card}>
+                        <div className={styles.imageBox}>
+                            <img src={item.image} alt="" />
+                        </div>
+                        <h1>{item.title}</h1>
+                        <h2>{item.category}</h2>
+                        <div className={styles.rating}>
+                            <p>{item.rating.rate}</p>
+                            <img src={star} alt="rating star out of 5" className={styles.starImg} /> 
+                            <p>({item.rating.count})</p>
+                        </div>
+                        <p className={styles.price}>${item.price}</p>
+                        <div className={styles.addToCart}>
+                            <input type="number" min="0" />
+                            <button>Add To Cart</button>
+                        </div>
+                    </div>
                 ))
             }
         </main>
