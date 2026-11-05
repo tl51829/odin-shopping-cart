@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router";
 import styles from './Shop.module.css';
 import star from '../../assets/star.svg';
 
@@ -16,9 +17,25 @@ const getRequestWithNativeFetch = async (
 }
 
 function Shop() {
+    const [itemsInCart, setItemsInCart] = useOutletContext();
+    const [tempItems, setTempItems] = useState({...itemsInCart});
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    function handleChangeTempItems(e, id) {
+        setTempItems(prev => ({
+            ...prev,
+            [id]: Number(e.target.value)
+        }));
+    }
+
+    function handleChangeItemsInCart(id) {
+        setItemsInCart(prev => ({
+            ...prev,
+            [id]: Number(tempItems?.[id] ?? 0)
+        }));
+    }
 
     useEffect(() => {
         const fetchDataForPosts = async () => {
@@ -59,8 +76,11 @@ function Shop() {
                         </div>
                         <p className={styles.price}>${item.price}</p>
                         <div className={styles.addToCart}>
-                            <input type="number" min="0" />
-                            <button>Add To Cart</button>
+                            <input type="number" min="0" 
+                                value={item.id in tempItems ? tempItems[item.id] : 0} 
+                                onChange={e => handleChangeTempItems(e, item.id)}
+                                aria-label={`Quantity for ${item.title}`} />
+                            <button onClick={() => handleChangeItemsInCart(item.id)}>Add To Cart</button>
                         </div>
                     </div>
                 ))
