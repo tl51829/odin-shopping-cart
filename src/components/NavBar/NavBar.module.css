@@ -17,3 +17,15 @@
     text-decoration: underline;
     text-underline-offset: 5px;
 }
+
+.numItems {
+    position: absolute;
+    transform: translate(0.2rem, -0.4rem);
+
+    background-color: red;
+    color: white;
+
+    font-size: 75%;
+    padding: 3px;
+    border-radius: 5px;
+}

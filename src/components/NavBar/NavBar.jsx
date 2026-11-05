@@ -6,9 +6,9 @@ function NavBar({ items }) {
 
     return (
         <nav class={styles.navbar}>
-            <Link to="home" class={styles.link}>Home</Link>
-            <Link to="shop" class={styles.link}>Shop</Link>
-            <Link to="cart" class={styles.link}>Cart <span>{numItems}</span></Link> 
+            <Link to="home" className={styles.link}>Home</Link>
+            <Link to="shop" className={styles.link}>Shop</Link>
+            <Link to="cart" className={styles.link} aria-label={`Cart, ${numItems} items`}>Cart <span className={styles.numItems} aria-live="polite" aria-atomic="true">{numItems > 0 ? numItems : ""}</span></Link> 
         </nav>
     )
 }
