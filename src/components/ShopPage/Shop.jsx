@@ -26,21 +26,33 @@ function Shop() {
     const [error, setError] = useState(null);
 
     function handleChangeTempItems(e, id) {
-        setTempItems(prev => ({
-            ...prev,
-            [id]: Number(e.target.value)
-        }));
+        if (e.target.value === "0") {
+            const currentTempItems = {...tempItems};
+            delete currentTempItems[id];
+            setTempItems(currentTempItems);
+        } else {
+            setTempItems(prev => ({
+                ...prev,
+                [id]: Number(e.target.value)
+            }));
+        }
     }
 
     function handleChangeItemsInCart(id) {
-        const item = {
-            ...data[id], // Change data to object
-            numItems: tempItems?.[id]
+        if (!tempItems?.[id]) {
+            const currentItemsInCart = {...itemsInCart};
+            delete currentItemsInCart[id];
+            setItemsInCart(currentItemsInCart);
+        } else {
+            const item = {
+                ...data[id],
+                numItems: tempItems?.[id]
+            }
+            setItemsInCart(prev => ({
+                ...prev,
+                [id]: item
+            }));
         }
-        setItemsInCart(prev => ({
-            ...prev,
-            [id]: item
-        }));
     }
 
     useEffect(() => {
