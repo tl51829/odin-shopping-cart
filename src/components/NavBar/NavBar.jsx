@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import styles from './NavBar.module.css'
 
 function NavBar({ items }) {
-    const numItems = Object.values(items).reduce((sum, value) => sum + value, 0);
+    const numItems = Object.values(items).reduce((sum, item) => sum + item.numItems, 0);
 
     return (
         <nav class={styles.navbar}>

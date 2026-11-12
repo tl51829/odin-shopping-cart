@@ -18,8 +18,10 @@ const getRequestWithNativeFetch = async (
 
 function Shop() {
     const [itemsInCart, setItemsInCart] = useOutletContext();
-    const [tempItems, setTempItems] = useState({...itemsInCart});
     const [data, setData] = useState(null);
+    const tempObject = {}
+    Object.values(itemsInCart).forEach(item => tempObject[item.id] = item.numItems);
+    const [tempItems, setTempItems] = useState(tempObject);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -31,9 +33,13 @@ function Shop() {
     }
 
     function handleChangeItemsInCart(id) {
+        const item = {
+            ...data[id], // Change data to object
+            numItems: tempItems?.[id]
+        }
         setItemsInCart(prev => ({
             ...prev,
-            [id]: Number(tempItems?.[id] ?? 0)
+            [id]: item
         }));
     }
 
@@ -44,7 +50,10 @@ function Shop() {
                     'https://fakestoreapi.com/products'
                 );
 
-                setData(postData);
+                const objectData = {};
+                postData.forEach(item => objectData[item.id] = item);
+
+                setData(objectData);
                 setError(null);
             } catch (err) {
                 setError(err.message);
@@ -55,14 +64,14 @@ function Shop() {
         }
 
         fetchDataForPosts();
-    }, []);
+    }, [setData]);
 
     return (
         <main className={styles.cards}>
             {loading && <div>Loading...</div>}
             {error && <div>{error}</div>}
             {data &&
-                data.map(item => (
+                Object.values(data).map(item => (
                     <div key={item.id} className={styles.card}>
                         <div className={styles.imageBox}>
                             <img src={item.image} alt="" />
