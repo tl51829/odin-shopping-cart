@@ -1,4 +1,5 @@
 import { useOutletContext } from "react-router";
+import styles from './Cart.module.css';
 
 function Cart() {
     const [itemsInCart, setItemsInCart] = useOutletContext();
@@ -28,20 +29,20 @@ function Cart() {
     }
 
     return (
-        <main>
-            <h1>Shopping Cart</h1>
+        <main className={styles.main}>
+            <h1 className={styles.heading}>Shopping Cart</h1>
             {itemsInCart && 
                 Object.values(itemsInCart).map(item => (
-                    <div key={item.id}>
-                        <div>
-                            <span>{item.title}</span>
-                            <span>${item.price * item.numItems}</span>
+                    <div key={item.id} className={styles.card}>
+                        <div className={styles.info}>
+                            <span className={styles.title}>{item.title}</span>
+                            <div className={styles.spinbutton}>
+                                <button onClick={() => handleDecreaseItemsInCart(item.id)} className={styles.spinbuttonButton}>−</button>
+                                <span className={styles.spinbuttonText}>{item.numItems}</span>
+                                <button onClick={() => handleIncreaseItemsInCart(item.id)} className={styles.spinbuttonButton}>+</button>
+                            </div>
                         </div>
-                        <div>
-                            <button onClick={() => handleDecreaseItemsInCart(item.id)}>-</button>
-                            <span>{item.numItems}</span>
-                            <button onClick={() => handleIncreaseItemsInCart(item.id)}>+</button>
-                        </div>
+                        <span className={styles.price}>${item.price * item.numItems}</span>
                     </div>
                 ))
             }

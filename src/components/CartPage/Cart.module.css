@@ -1,0 +1,53 @@
+.main {
+    padding: min(50px, 7%);
+}
+
+.heading {
+    margin-top: 0;
+}
+
+.card {
+    display: flex;
+    gap: min(50px, 7%);
+    justify-content: space-between;
+
+    background-color: #FEFAF3;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+    padding: min(25px, 7%);
+    margin-bottom: 25px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    font-weight: bold;
+    font-size: 1.2rem;
+
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 1.2rem;
+}
+
+.spinbutton {
+    border: 3px solid #464B71;
+    border-radius: 25px;
+    width: fit-content;
+}
+
+.spinbuttonText {
+    font-weight: bold;
+
+    padding: 0 16px;
+}
+
+.spinbuttonButton {
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0);
+    border: 0;
+}
