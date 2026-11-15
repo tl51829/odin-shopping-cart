@@ -37,9 +37,9 @@ function Cart() {
                         <div className={styles.info}>
                             <span className={styles.title}>{item.title}</span>
                             <div className={styles.spinbutton}>
-                                <button onClick={() => handleDecreaseItemsInCart(item.id)} className={styles.spinbuttonButton}>−</button>
-                                <span className={styles.spinbuttonText}>{item.numItems}</span>
-                                <button onClick={() => handleIncreaseItemsInCart(item.id)} className={styles.spinbuttonButton}>+</button>
+                                <button onClick={() => handleDecreaseItemsInCart(item.id)} className={styles.spinbuttonButton} aria-label={`Decrease Quantity for ${item.title}`}>−</button>
+                                <span className={styles.spinbuttonText} aria-label={`Quantity for ${item.title}`}>{item.numItems}</span>
+                                <button onClick={() => handleIncreaseItemsInCart(item.id)} className={styles.spinbuttonButton} aria-label={`Increase Quantity for ${item.title}`}>+</button>
                             </div>
                         </div>
                         <span className={styles.price}>${item.price * item.numItems}</span>
