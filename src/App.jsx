@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router';
 import NavBar from './components/NavBar/NavBar';
-import './App.module.css';
+import './App.css';
 
 function App() {
   const [itemsInCart, setItemsInCart] = useState({});
